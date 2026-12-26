@@ -31,4 +31,17 @@ class ExpenseValidatorTest {
         org.junit.Assert.assertNull(errors.amount)
         org.junit.Assert.assertNull(errors.payer)
     }
+
+    @Test
+    fun validate_blankTitle_returnsOnlyTitleError() {
+        val errors = ExpenseValidator.validate(
+            title = "   ", amountText = "90000",
+            payerId = sara.id, participantIds = listOf(sara.id),
+            members = members
+        )
+        assertNotNull(errors.title)
+        org.junit.Assert.assertNull(errors.amount)
+        org.junit.Assert.assertNull(errors.payer)
+        org.junit.Assert.assertNull(errors.participants)
+    }
 }
