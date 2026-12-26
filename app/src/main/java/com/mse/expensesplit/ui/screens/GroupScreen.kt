@@ -65,19 +65,10 @@ fun validateExpenseForm(
     participantIds: Set<String>,
     members: List<Member>
 ): ExpenseFormErrors {
-    val memberIds = members.map { it.id }.toSet()
-    val amount = amountText.toLongOrNull()
-    return ExpenseFormErrors(
-        title = if (title.isBlank()) "Enter a title." else null,
-        amount = when {
-            amountText.isBlank() -> "Enter an amount."
-            amount == null -> "Enter a whole number of tomans."
-            amount <= 0 -> "The amount must be more than zero."
-            else -> null
-        },
-        payer = if (payerId == null || payerId !in memberIds) "Choose who paid." else null,
-        participants = if (participantIds.none { it in memberIds }) "Choose at least one participant." else null
+    val validated = com.mse.expensesplit.data.ExpenseValidator.validate(
+        title, amountText, payerId, participantIds.toList(), members
     )
+    return ExpenseFormErrors(validated.title, validated.amount, validated.payer, validated.participants)
 }
 
 /**
