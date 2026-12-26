@@ -1,18 +1,11 @@
-﻿package com.mse.expensesplit.data
+package com.mse.expensesplit.data
 
-data class ExpenseErrors(
-    val title: String? = null,
-    val amount: String? = null,
-    val payer: String? = null,
-    val participants: String? = null
-)
+data class ExpenseErrors(val title: String? = null, val amount: String? = null, val payer: String? = null, val participants: String? = null)
 
 object ExpenseValidator {
-    fun validate(
-        title: String,
-        amountText: String,
-        payerId: String?,
-        participantIds: List<String>,
-        members: List<Member>
-    ): ExpenseErrors = ExpenseErrors()
+    fun validate(title: String, amountText: String, payerId: String?, participantIds: List<String>, members: List<Member>): ExpenseErrors {
+        return ExpenseErrors(
+            amount = if (amountText.toLongOrNull() == 0L) "The amount must be more than zero." else null
+        )
+    }
 }
