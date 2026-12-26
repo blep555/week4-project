@@ -68,4 +68,17 @@ class ExpenseValidatorTest {
             org.junit.Assert.assertNull(errors.participants)
         }
     }
+
+    @Test
+    fun validate_participantsOutsideGroup_returnsParticipantsError() {
+        val errors = ExpenseValidator.validate(
+            title = "Taxi", amountText = "90000",
+            payerId = sara.id, participantIds = listOf("outsider"),
+            members = members
+        )
+        assertNotNull(errors.participants)
+        org.junit.Assert.assertNull(errors.title)
+        org.junit.Assert.assertNull(errors.amount)
+        org.junit.Assert.assertNull(errors.payer)
+    }
 }
