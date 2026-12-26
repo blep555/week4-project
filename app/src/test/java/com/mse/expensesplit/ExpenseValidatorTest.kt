@@ -57,4 +57,15 @@ class ExpenseValidatorTest {
         org.junit.Assert.assertNull(errors.amount)
         org.junit.Assert.assertNull(errors.participants)
     }
+
+    @Test
+    fun validate_invalidAmount_returnsOnlyAmountError() {
+        for (invalid in listOf("", "-5", "1.5", "not a number", "9223372036854775808")) {
+            val errors = ExpenseValidator.validate("Taxi", invalid, sara.id, listOf(sara.id), members)
+            assertNotNull("Expected error for amount: $invalid", errors.amount)
+            org.junit.Assert.assertNull(errors.title)
+            org.junit.Assert.assertNull(errors.payer)
+            org.junit.Assert.assertNull(errors.participants)
+        }
+    }
 }
