@@ -21,6 +21,8 @@ object GroupStore {
 
     private val groups: SnapshotStateList<Group> = mutableStateListOf()
 
+    internal fun resetForTests() { groups.clear() }
+
     fun allGroups(): List<Group> = groups
 
     fun groupById(id: String): Group? = groups.firstOrNull { it.id == id }
