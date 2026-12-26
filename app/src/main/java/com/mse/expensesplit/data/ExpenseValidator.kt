@@ -15,7 +15,7 @@ object ExpenseValidator {
                 else -> null
             },
             payer = if (payerId == null || payerId !in memberIds) "Choose who paid." else null,
-            participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
+            participants = if (participantIds.none { it in memberIds }) "Choose at least one participant." else null
         )
     }
 }
