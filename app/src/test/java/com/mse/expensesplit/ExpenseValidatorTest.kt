@@ -44,4 +44,17 @@ class ExpenseValidatorTest {
         org.junit.Assert.assertNull(errors.payer)
         org.junit.Assert.assertNull(errors.participants)
     }
+
+    @Test
+    fun validate_unknownPayer_returnsOnlyPayerError() {
+        val errors = ExpenseValidator.validate(
+            title = "Taxi", amountText = "90000",
+            payerId = "outsider", participantIds = listOf(sara.id),
+            members = members
+        )
+        assertNotNull(errors.payer)
+        org.junit.Assert.assertNull(errors.title)
+        org.junit.Assert.assertNull(errors.amount)
+        org.junit.Assert.assertNull(errors.participants)
+    }
 }
