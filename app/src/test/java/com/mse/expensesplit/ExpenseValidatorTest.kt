@@ -81,4 +81,15 @@ class ExpenseValidatorTest {
         org.junit.Assert.assertNull(errors.amount)
         org.junit.Assert.assertNull(errors.payer)
     }
+
+    @Test
+    fun validate_longTitle_rejectsOverLimitButAcceptsBoundary() {
+        val longTitle = ExpenseValidator.validate("x".repeat(81), "90000", sara.id, listOf(sara.id), members)
+        assertNotNull(longTitle.title)
+        org.junit.Assert.assertNull(longTitle.amount)
+        org.junit.Assert.assertNull(longTitle.payer)
+        org.junit.Assert.assertNull(longTitle.participants)
+        val boundary = ExpenseValidator.validate("x".repeat(80), "90000", sara.id, listOf(sara.id), members)
+        org.junit.Assert.assertNull(boundary.title)
+    }
 }
