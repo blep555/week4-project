@@ -28,4 +28,13 @@ class ExpenseValidatorTest {
         )
         assertNotNull(errors.participants)
     }
+
+    @Test
+    fun titleLimit_accepts80AndRejects81() {
+        fun validate(title: String) = ExpenseValidator.validate(
+            title, "90000", sara.id, listOf(sara.id), members
+        )
+        org.junit.Assert.assertNull(validate("a".repeat(80)).title)
+        assertNotNull(validate("a".repeat(81)).title)
+    }
 }
