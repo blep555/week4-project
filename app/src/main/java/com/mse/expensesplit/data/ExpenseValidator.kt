@@ -22,7 +22,8 @@ object ExpenseValidator {
                 amount == null -> "Enter a whole number of tomans."
                 amount <= 0 -> "The amount must be more than zero."
                 else -> null
-            }
+            },
+            participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
         )
     }
 }
