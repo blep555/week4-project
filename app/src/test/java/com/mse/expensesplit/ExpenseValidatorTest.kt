@@ -92,4 +92,15 @@ class ExpenseValidatorTest {
         val boundary = ExpenseValidator.validate("x".repeat(80), "90000", sara.id, listOf(sara.id), members)
         org.junit.Assert.assertNull(boundary.title)
     }
+
+    @Test
+    fun validate_groupedAmounts_acceptsThousandsAndRejectsMalformedGroups() {
+        val grouped = ExpenseValidator.validate("Taxi", "90,000", sara.id, listOf(sara.id), members)
+        org.junit.Assert.assertNull(grouped.amount)
+        val large = ExpenseValidator.validate("Dinner", "1,234,567", sara.id, listOf(sara.id), members)
+        org.junit.Assert.assertNull(large.amount)
+        for (invalid in listOf("90,00", ",900", "1,,000", "0,000", "9,223,372,036,854,775,808")) {
+            assertNotNull(ExpenseValidator.validate("Taxi", invalid, sara.id, listOf(sara.id), members).amount)
+        }
+    }
 }
