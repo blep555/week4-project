@@ -37,4 +37,14 @@ class ExpenseValidatorTest {
         org.junit.Assert.assertNull(validate("a".repeat(80)).title)
         assertNotNull(validate("a".repeat(81)).title)
     }
+
+    @Test
+    fun amount_mustAllowOneTomanPerParticipant() {
+        val ali = Member(id = "ali", name = "Ali")
+        fun validate(amount: String) = ExpenseValidator.validate(
+            "Tea", amount, sara.id, listOf(sara.id, ali.id), listOf(sara, ali)
+        )
+        org.junit.Assert.assertNull(validate("2").amount)
+        assertNotNull(validate("1").amount)
+    }
 }
