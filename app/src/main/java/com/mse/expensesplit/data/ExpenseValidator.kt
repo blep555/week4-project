@@ -20,6 +20,7 @@ object ExpenseValidator {
         return ExpenseErrors(
             title = when {
                 title.isBlank() -> "Enter a title."
+                title.trim().length > 80 -> "Use at most 80 characters."
                 else -> null
             },
             amount = when {
