@@ -1,5 +1,10 @@
 # ExpenseSplit workshop
 
+## Week 4 test protection
+
+Do not modify, delete or @Ignore any file under src/test or src/androidTest unless I explicitly ask. Never weaken an assertion. After a code change, run ./gradlew :app:testDebugUnitTest and report the real output.
+On Windows, use `.\gradlew.bat :app:testDebugUnitTest`. Before committing a production change, run `git diff --stat -- app/src/test app/src/androidTest` and check for an empty result.
+
 ExpenseSplit is a Kotlin Android app built with Jetpack Compose and Material 3. The supplied Home screen creates and opens groups. The workshop starts at `GroupScreen.kt`, where students build the Add Expense form and Receipt view.
 
 ## Implementation
