@@ -3,9 +3,12 @@ package com.mse.expensesplit.data
 data class ExpenseErrors(val title: String? = null, val amount: String? = null, val payer: String? = null, val participants: String? = null)
 
 object ExpenseValidator {
+    private val groupedAmount = Regex("[0-9]{1,3}(,[0-9]{3})+")
+    fun parseAmount(text: String): Long? = if (groupedAmount.matches(text)) text.replace(",", "").toLongOrNull() else text.toLongOrNull()
+
     fun validate(title: String, amountText: String, payerId: String?, participantIds: List<String>, members: List<Member>): ExpenseErrors {
         val memberIds = members.map { it.id }.toSet()
-        val amount = amountText.toLongOrNull()
+        val amount = parseAmount(amountText)
         return ExpenseErrors(
             title = when { title.isBlank() -> "Enter a title."; title.trim().length > 80 -> "Use at most 80 characters."; else -> null },
             amount = when {
