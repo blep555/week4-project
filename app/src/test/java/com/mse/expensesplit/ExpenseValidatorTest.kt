@@ -103,4 +103,20 @@ class ExpenseValidatorTest {
             assertNotNull(ExpenseValidator.validate("Taxi", invalid, sara.id, listOf(sara.id), members).amount)
         }
     }
+
+    @Test
+    fun groupStore_rejectsReceiptTotalOverflowWithoutChangingReceipt() {
+        val store = com.mse.expensesplit.data.GroupStore
+        val group = store.createGroup("Overflow boundary")
+        val payer = store.addMember(group.id, "Sara")
+        val first = com.mse.expensesplit.data.Expense(title = "Boundary", amount = Long.MAX_VALUE, paidById = payer.id, participantIds = listOf(payer.id))
+        val next = com.mse.expensesplit.data.Expense(title = "Overflow", amount = 1L, paidById = payer.id, participantIds = listOf(payer.id))
+        try {
+            store.addExpense(group.id, first)
+            org.junit.Assert.assertTrue(runCatching { store.addExpense(group.id, next) }.exceptionOrNull() is IllegalArgumentException)
+            org.junit.Assert.assertEquals(listOf(first), store.groupById(group.id)!!.expenses)
+        } finally {
+            store.resetForTests()
+        }
+    }
 }
