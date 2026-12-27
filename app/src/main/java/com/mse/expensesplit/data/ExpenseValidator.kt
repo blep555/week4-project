@@ -7,7 +7,7 @@ object ExpenseValidator {
         val memberIds = members.map { it.id }.toSet()
         val amount = amountText.toLongOrNull()
         return ExpenseErrors(
-            title = if (title.isBlank()) "Enter a title." else null,
+            title = when { title.isBlank() -> "Enter a title."; title.trim().length > 80 -> "Use at most 80 characters."; else -> null },
             amount = when {
                 amountText.isBlank() -> "Enter an amount."
                 amount == null -> "Enter a whole number of tomans."
