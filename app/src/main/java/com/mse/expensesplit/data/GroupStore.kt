@@ -39,7 +39,13 @@ object GroupStore {
         return member
     }
 
+    fun canAddExpense(groupId: String, amount: Long): Boolean {
+        val group = groupById(groupId) ?: return false
+        return amount > 0 && amount <= Long.MAX_VALUE - group.expenses.sumOf { it.amount }
+    }
+
     fun addExpense(groupId: String, expense: Expense) {
+        require(canAddExpense(groupId, expense.amount)) { "Receipt total exceeds supported amount." }
         updateGroup(groupId) { it.copy(expenses = it.expenses + expense) }
     }
 

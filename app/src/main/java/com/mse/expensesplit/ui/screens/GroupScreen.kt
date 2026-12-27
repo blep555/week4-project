@@ -224,7 +224,9 @@ private fun ExpenseForm(group: Group) {
         onClick = {
             val result = validateExpenseForm(title, amountText, payerId, participantIds, group.members)
             errors = result
-            if (result.isValid) {
+            if (result.isValid && !GroupStore.canAddExpense(group.id, com.mse.expensesplit.data.ExpenseValidator.parseAmount(amountText)!!)) {
+                errors = result.copy(amount = "The group total is too large.")
+            } else if (result.isValid) {
                 GroupStore.addExpense(
                     group.id,
                     Expense(
