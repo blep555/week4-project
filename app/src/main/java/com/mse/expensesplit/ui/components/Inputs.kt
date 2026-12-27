@@ -56,7 +56,7 @@ fun NumberInput(
 ) {
     OutlinedTextField(
         value = value,
-        onValueChange = { input -> if (input.all { it.isDigit() || it == ',' }) onValueChange(input) },
+        onValueChange = { input -> if (input.all { it.isDigit() }) onValueChange(input) },
         modifier = modifier.fillMaxWidth(),
         label = { Text(label) },
         enabled = enabled,

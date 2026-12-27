@@ -33,7 +33,6 @@ import com.mse.expensesplit.data.Group
 import com.mse.expensesplit.data.GroupStore
 import com.mse.expensesplit.data.Member
 import com.mse.expensesplit.data.SettlementCalculator
-import com.mse.expensesplit.ui.components.NumberInput
 import com.mse.expensesplit.ui.components.PrimaryButton
 import com.mse.expensesplit.ui.components.SecondaryButton
 import com.mse.expensesplit.ui.components.SelectInput
@@ -174,10 +173,10 @@ private fun ExpenseForm(group: Group) {
     )
     FieldError(errors.title, "titleError")
 
-    NumberInput(
+    TextInput(
         label = "Amount (tomans)",
         value = amountText,
-        onValueChange = { amountText = it; errors = errors.copy(amount = null) },
+        onValueChange = { if (it.all { ch -> ch.isDigit() || ch == ',' }) { amountText = it; errors = errors.copy(amount = null) } },
         modifier = Modifier.testTag("expenseAmount")
     )
     FieldError(errors.amount, "amountError")
