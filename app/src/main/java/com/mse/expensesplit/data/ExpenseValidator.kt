@@ -16,14 +16,24 @@ object ExpenseValidator {
         members: List<Member>
     ): ExpenseErrors {
         val amount = amountText.toLongOrNull()
+        val knownIds = members.map { it.id }.toSet()
         return ExpenseErrors(
+            title = when {
+                title.isBlank() -> "Enter a title."
+                else -> null
+            },
             amount = when {
                 amountText.isBlank() -> "Enter an amount."
                 amount == null -> "Enter a whole number of tomans."
-                amount <= 0 -> "The amount must be more than zero."
+                amount <= 0L -> "The amount must be more than zero."
                 else -> null
             },
-            participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
+            payer = if (payerId !in knownIds) "Choose who paid." else null,
+            participants = when {
+                participantIds.isEmpty() -> "Choose at least one participant."
+                participantIds.any { it !in knownIds } -> "Choose only group members."
+                else -> null
+            }
         )
     }
 }
