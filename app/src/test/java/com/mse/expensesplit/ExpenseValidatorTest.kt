@@ -3,6 +3,9 @@ package com.mse.expensesplit
 import com.mse.expensesplit.data.ExpenseValidator
 import com.mse.expensesplit.data.Member
 import org.junit.Assert.assertNotNull
+import com.mse.expensesplit.data.GroupStore
+import com.mse.expensesplit.data.Expense
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ExpenseValidatorTest {
@@ -46,5 +49,19 @@ class ExpenseValidatorTest {
         )
         org.junit.Assert.assertNull(validate("2").amount)
         assertNotNull(validate("1").amount)
+    }
+
+    @Test
+    fun receiptTotal_rejectsOverflowButAllowsExactLimit() {
+        val group = GroupStore.createGroup("Limits")
+        val payer = GroupStore.addMember(group.id, "Sara")
+        fun add(amount: Long) = GroupStore.addExpense(
+            group.id, Expense(title = "Tea", amount = amount, paidById = payer.id, participantIds = listOf(payer.id))
+        )
+        add(Long.MAX_VALUE - 1)
+        add(1)
+        assertEquals(2, GroupStore.groupById(group.id)!!.expenses.size)
+        add(1)
+        assertEquals(2, GroupStore.groupById(group.id)!!.expenses.size)
     }
 }
