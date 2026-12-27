@@ -27,6 +27,7 @@ object ExpenseValidator {
                 amountText.isBlank() -> "Enter an amount."
                 amount == null -> "Enter a whole number of tomans."
                 amount <= 0L -> "The amount must be more than zero."
+                amount < participantIds.size -> "Allow at least one toman per participant."
                 else -> null
             },
             payer = if (payerId !in knownIds) "Choose who paid." else null,
