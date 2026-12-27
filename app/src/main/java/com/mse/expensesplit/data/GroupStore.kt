@@ -39,8 +39,12 @@ object GroupStore {
         return member
     }
 
-    fun addExpense(groupId: String, expense: Expense) {
+    fun addExpense(groupId: String, expense: Expense): Boolean {
+        val group = groupById(groupId) ?: return false
+        val total = group.expenses.sumOf { it.amount }
+        if (expense.amount <= 0L || expense.amount > Long.MAX_VALUE - total) return false
         updateGroup(groupId) { it.copy(expenses = it.expenses + expense) }
+        return true
     }
 
     fun removeExpense(groupId: String, expenseId: String) {

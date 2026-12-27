@@ -224,7 +224,7 @@ private fun ExpenseForm(group: Group) {
             val result = validateExpenseForm(title, amountText, payerId, participantIds, group.members)
             errors = result
             if (result.isValid) {
-                GroupStore.addExpense(
+                val saved = GroupStore.addExpense(
                     group.id,
                     Expense(
                         title = title.trim(),
@@ -233,6 +233,10 @@ private fun ExpenseForm(group: Group) {
                         participantIds = group.members.map { it.id }.filter { it in participantIds }
                     )
                 )
+                if (!saved) {
+                    errors = errors.copy(amount = "The receipt total is too large.")
+                    return@PrimaryButton
+                }
                 title = ""
                 amountText = ""
                 payerId = null
